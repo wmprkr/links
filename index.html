@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resources · OpenPLUTO preview</title>
+<style>
+body { margin: 0; background: #141414; }
+</style>
+</head>
+<body>
+<style>
+.qt-directory {
+  color-scheme: dark;
+  --bg: #141414;
+  --text: #e2e2e2;
+  --accent: #8f9fb0;
+  --muted: #a5a5a5;
+  --line: #34383d;
+  --panel: #1b1d20;
+  font: 100%/1.55 system-ui, sans-serif;
+  background: var(--bg); color: var(--text);
+}
+.qt-directory * { box-sizing: border-box; }
+.qt-directory [hidden] { display: none !important; }
+.qt-directory.qt-preview { max-width: 76rem; margin: auto; padding: clamp(1rem, 5vw, 4rem); }
+.qt-directory header { border-bottom: 1px solid var(--line); padding-bottom: 1.6rem; }
+.qt-directory h1 { font: 400 clamp(2.75rem, 7vw, 5.25rem)/1.04 Georgia, serif; margin: .35rem 0 0; }
+.qt-directory .preview, .qt-directory .domain { font: .78rem/1.4 ui-monospace, monospace; color: var(--accent); }
+.qt-directory .search { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .45rem .65rem; margin-top: 1.5rem; }
+.qt-directory .search label { grid-column: 1 / -1; font-weight: 600; }
+.qt-directory input[type="search"], .qt-directory button {
+  background: var(--panel); border: 1px solid var(--line); border-radius: .35rem;
+  padding: .65rem .85rem; color: var(--text); font: inherit;
+}
+.qt-directory button { cursor: pointer; }
+.qt-directory input[type="search"] { min-width: 0; }
+.qt-directory :focus-visible { outline: 2px solid #c0d6ed; outline-offset: 3px; }
+.qt-directory .layout { display: grid; grid-template-columns: minmax(12rem, .85fr) minmax(0, 3fr); gap: 2rem; margin-top: 1.3rem; align-items: start; }
+.qt-directory fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.qt-directory legend { font: 400 1.35rem Georgia, serif; margin-bottom: .6rem; padding: 0; }
+.qt-directory .categories { display: grid; gap: .12rem; }
+.qt-directory .filter {
+  display: grid; grid-template-columns: auto 1fr auto; gap: .55rem;
+  padding: .29rem .45rem; align-items: baseline; border-radius: .25rem;
+  cursor: pointer; font-size: .85rem;
+}
+.qt-directory .filter:has(:checked), .qt-directory .filter:hover { background: var(--panel); }
+.qt-directory .filter input { accent-color: #b5c4d4; margin: 0; align-self: center; }
+.qt-directory .count, .qt-directory #qt-status, .qt-directory #qt-empty { color: var(--muted); font-size: .85rem; }
+.qt-directory #qt-status { margin: 0 0 .65rem; }
+.qt-directory .results { min-width: 0; }
+.qt-directory table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.qt-directory caption { text-align: left; }
+.qt-directory th, .qt-directory td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); padding: .65rem .75rem; overflow-wrap: anywhere; }
+.qt-directory thead { background: var(--panel); }
+.qt-directory thead th { font-size: .79rem; color: var(--accent); }
+.qt-directory thead th:first-child { width: 30%; }
+.qt-directory thead th:nth-child(2) { width: 23%; }
+.qt-directory tbody th { font-size: .94rem; }
+.qt-directory tbody td { font-size: .89rem; }
+.qt-directory tbody tr:hover { background: #191b1d; }
+.qt-directory a { color: #c3d4e5; text-underline-offset: .16em; }
+.qt-directory .domain, .qt-directory .subcategory { display: block; margin-top: .18rem; font-weight: 400; }
+.qt-directory .subcategory { color: var(--muted); font-size: .8rem; }
+.qt-directory #qt-empty { padding-block: 1rem; }
+@media (max-width: 48rem) {
+  .qt-directory .layout { display: block; }
+  .qt-directory .categories { grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); margin-bottom: 1.35rem; }
+  .qt-directory th, .qt-directory td { padding: .55rem .4rem; }
+}
+@media (max-width: 28rem) {
+  .qt-directory .categories { grid-template-columns: 1fr; }
+  .qt-directory tbody td, .qt-directory tbody th { font-size: .8rem; }
+}
+.qt-directory.qt-embed { padding: clamp(.6rem, 3vw, 1.2rem); }
+.qt-directory.qt-embed header { display: block; }
+.qt-directory.qt-embed h1 { font-size: clamp(2rem, 6vw, 3rem); }
+.qt-directory.qt-embed h1, .qt-directory.qt-embed legend { font-family: system-ui, sans-serif; }
+.qt-directory.qt-embed .search { margin-top: 1rem; }
+.qt-directory.qt-embed input[type="search"] { width: 100%; max-width: none; }
+.qt-directory.qt-embed .layout { display: block; }
+.qt-directory.qt-embed .categories {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  margin-bottom: 1.2rem;
+}
+.qt-directory .resource-list { margin: 0; padding: 0; list-style: none; }
+.qt-directory .resource-list > li {
+  border-top: 1px solid var(--line);
+  padding: .85rem 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.qt-directory .resource-title { font-weight: 650; }
+.qt-directory .resource-meta { color: var(--muted); font-size: .79rem; margin-top: .15rem; }
+.qt-directory .resource-meta .domain { display: inline; }
+.qt-directory .resource-description { margin: .35rem 0 0; }
+.qt-directory .directory-credit {
+  border-top: 1px solid var(--line);
+  margin-top: 1.5rem;
+  padding-top: .85rem;
+  color: var(--muted);
+  font-size: .85rem;
+}
+.qt-directory .directory-credit p { margin: 0; }
+.qt-directory .layout:has(.filter input:checked) .results [data-category] { display: none; }
+.qt-directory .layout:has(.filter input:checked):has(#qt-category-1:checked) .results [data-category="qt-category-1"] { display: table-row; }
+.qt-directory .layout:has(.filter input:checked):has(#qt-category-2:checked) .results [data-category="qt-category-2"] { display: table-row; }
+.qt-directory .layout:has(.filter input:checked):has(#qt-category-3:checked) .results [data-category="qt-category-3"] { display: table-row; }
+.qt-directory .layout:has(.filter input:checked):has(#qt-category-4:checked) .results [data-category="qt-category-4"] { display: table-row; }
+.qt-directory .layout:has(.filter input:checked):has(#qt-category-5:checked) .results [data-category="qt-category-5"] { display: table-row; }
+.qt-directory .layout:has(.filter input:checked):has(#qt-category-6:checked) .results [data-category="qt-category-6"] { display: table-row; }
+.qt-directory .layout:has(.filter input:checked):has(#qt-category-7:checked) .results [data-category="qt-category-7"] { display: table-row; }
+.qt-directory .layout:has(.filter input:checked):has(#qt-category-8:checked) .results [data-category="qt-category-8"] { display: table-row; }
+.qt-directory .layout:has(.filter input:checked):has(#qt-category-9:checked) .results [data-category="qt-category-9"] { display: table-row; }
+.qt-directory .layout:has(.filter input:checked):has(#qt-category-10:checked) .results [data-category="qt-category-10"] { display: table-row; }
+.qt-directory .layout:has(.filter input:checked):has(#qt-category-11:checked) .results [data-category="qt-category-11"] { display: table-row; }
+.qt-directory .layout:has(.filter input:checked):has(#qt-category-12:checked) .results [data-category="qt-category-12"] { display: table-row; }
+.qt-directory .layout:has(.filter input:checked):has(#qt-category-13:checked) .results [data-category="qt-category-13"] { display: table-row; }
+.qt-directory .layout:has(.filter input:checked):has(#qt-category-14:checked) .results [data-category="qt-category-14"] { display: table-row; }
+</style>
+
+<main id="qt-directory" class="qt-directory qt-preview">
+  <header>
+    <div class="preview">OpenPLUTO · Local preview</div>
+    <h1>Resources</h1>
+    <div class="search" hidden>
+      <label for="qt-query">Search resources</label>
+      <input type="search" id="qt-query" placeholder="Name, description, category, or domain" autocomplete="off">
+      <button type="button" id="qt-clear">Clear</button>
+    </div>
+  </header>
+  <div class="layout">
+    <fieldset>
+      <legend>Categories</legend>
+      <div class="categories">
+<label class="filter"><input type="checkbox" id="qt-category-1" value="qt-category-1"><span>Indie Web &amp; Discovery</span><span class="count" aria-hidden="true">22</span></label>
+<label class="filter"><input type="checkbox" id="qt-category-2" value="qt-category-2"><span>Rabbit Holes &amp; Time Capsules</span><span class="count" aria-hidden="true">10</span></label>
+<label class="filter"><input type="checkbox" id="qt-category-3" value="qt-category-3"><span>Local (Wisconsin links)</span><span class="count" aria-hidden="true">4</span></label>
+<label class="filter"><input type="checkbox" id="qt-category-4" value="qt-category-4"><span>Cats</span><span class="count" aria-hidden="true">2</span></label>
+<label class="filter"><input type="checkbox" id="qt-category-5" value="qt-category-5"><span>Internet Toolbox</span><span class="count" aria-hidden="true">7</span></label>
+<label class="filter"><input type="checkbox" id="qt-category-6" value="qt-category-6"><span>Web Publishing</span><span class="count" aria-hidden="true">29</span></label>
+<label class="filter"><input type="checkbox" id="qt-category-7" value="qt-category-7"><span>Icons &amp; Design</span><span class="count" aria-hidden="true">5</span></label>
+<label class="filter"><input type="checkbox" id="qt-category-8" value="qt-category-8"><span>Software &amp; Utilities</span><span class="count" aria-hidden="true">16</span></label>
+<label class="filter"><input type="checkbox" id="qt-category-9" value="qt-category-9"><span>Internet &amp; Privacy</span><span class="count" aria-hidden="true">14</span></label>
+<label class="filter"><input type="checkbox" id="qt-category-10" value="qt-category-10"><span>Research &amp; Archives</span><span class="count" aria-hidden="true">10</span></label>
+<label class="filter"><input type="checkbox" id="qt-category-11" value="qt-category-11"><span>AI</span><span class="count" aria-hidden="true">17</span></label>
+<label class="filter"><input type="checkbox" id="qt-category-12" value="qt-category-12"><span>RSS Feeds for Very Specific Things</span><span class="count" aria-hidden="true">5</span></label>
+<label class="filter"><input type="checkbox" id="qt-category-13" value="qt-category-13"><span>Food-related</span><span class="count" aria-hidden="true">3</span></label>
+<label class="filter"><input type="checkbox" id="qt-category-14" value="qt-category-14"><span>Music-related</span><span class="count" aria-hidden="true">6</span></label>
+      </div>
+    </fieldset>
+    <section class="results" aria-label="Directory">
+      <p id="qt-status" role="status" hidden></p>
+      <table aria-label="Resource directory">
+        <thead><tr><th scope="col">Resource</th><th scope="col">Category</th><th scope="col">Description</th></tr></thead>
+        <tbody>
+<tr data-category="qt-category-1"><th scope="row">🌟 <a href="https://powrss.com/">powRSS</a><span class="domain">powrss.com</span></th><td>Indie Web &amp; Discovery</td><td>A public RSS feed aggregator with a mission to support the open, independent web. Bookmark this URL right now and thank me later: <code>https://powrss.com/random</code>.</td></tr>
+<tr data-category="qt-category-1"><th scope="row"><a href="https://ooh.directory/">ooh.directory</a><span class="domain">ooh.directory</span></th><td>Indie Web &amp; Discovery</td><td>A collection of 2,370 blogs about every topic.</td></tr>
+<tr data-category="qt-category-1"><th scope="row"><a href="https://bukmark.club/">BUKMARK.CLUB</a><span class="domain">bukmark.club</span></th><td>Indie Web &amp; Discovery</td><td>A collection of websites from across the Internet. To be eligible for a listing in this directory, a website must have a curated collection of bookmarks and/or links to other websites.</td></tr>
+<tr data-category="qt-category-1"><th scope="row"><a href="https://wiby.me/">Wiby</a><span class="domain">wiby.me</span></th><td>Indie Web &amp; Discovery</td><td>Discover personal websites buried under SEO noise.</td></tr>
+<tr data-category="qt-category-1"><th scope="row"><a href="https://octothorp.es/">octothorp.es</a><span class="domain">octothorp.es</span></th><td>Indie Web &amp; Discovery</td><td>Octothorpes are hashtags and backlinks that can be used on regular websites, connecting pages across the open internet regardless of where they're hosted.</td></tr>
+<tr data-category="qt-category-1"><th scope="row"><a href="https://marginalia-search.com/">Marginalia Search</a><span class="domain">marginalia-search.com</span></th><td>Indie Web &amp; Discovery</td><td>Finds forgotten non-commercial content Big Search rarely surfaces.</td></tr>
+<tr data-category="qt-category-1"><th scope="row"><a href="https://millionshort.com/">Million Short</a><span class="domain">millionshort.com</span></th><td>Indie Web &amp; Discovery</td><td>Removes the top million websites from results to expose the long-tail web.</td></tr>
+<tr data-category="qt-category-1"><th scope="row"><a href="https://bearblog.dev/discover/?newest=true">Discovery Feed for BearBlog</a><span class="domain">bearblog.dev</span></th><td>Indie Web &amp; Discovery</td><td>The spot to discover new Bear Blogs.</td></tr>
+<tr data-category="qt-category-1"><th scope="row"><a href="https://blogroll.org/">Ye Olde Blogroll</a><span class="domain">blogroll.org</span></th><td>Indie Web &amp; Discovery</td><td>Because blogs are the soul of the web. A humanly curated list of <strong>1110</strong> fine personal &amp; independent blogs and sites that are updated regularly. No algorithms ever!</td></tr>
+<tr data-category="qt-category-1"><th scope="row"><a href="https://neal.fun/">Neal.fun</a><span class="domain">neal.fun</span></th><td>Indie Web &amp; Discovery</td><td>games and stuff by Neal</td></tr>
+<tr data-category="qt-category-1"><th scope="row"><a href="https://listography.com/">listography</a><span class="domain">listography.com</span></th><td>Indie Web &amp; Discovery</td><td>Listography provides users of all ages an easy-to-use tool for creative list writing and sharing. More in depth <em><a href="https://www.lisanola.com/about">here</a></em>.</td></tr>
+<tr data-category="qt-category-1"><th scope="row"><a href="https://indieblog.page/all">IndieWeb.page</a><span class="domain">indieblog.page</span></th><td>Indie Web &amp; Discovery</td><td>Discover the IndieWeb, one blog post at a time.</td></tr>
+<tr data-category="qt-category-1"><th scope="row"><a href="https://waywardweb.org/">The Wayward Webring</a><span class="domain">waywardweb.org</span></th><td>Indie Web &amp; Discovery</td><td>a webring of link pages</td></tr>
+<tr data-category="qt-category-1"><th scope="row"><a href="https://slashdiv.nekoweb.org/links/">slashdiv's (mostly) Useful Links Directory</a><span class="domain">slashdiv.nekoweb.org</span></th><td>Indie Web &amp; Discovery</td><td>the inspiration for the newly created Resource system in Q4 2026</td></tr>
+<tr data-category="qt-category-1"><th scope="row"><a href="https://goodenough.us/">Good Enough</a><span class="domain">goodenough.us</span></th><td>Indie Web &amp; Discovery</td><td>They make some really great software (Pika, Album Whale, Letterbird)</td></tr>
+<tr data-category="qt-category-1"><th scope="row"><a href="https://subscribeopenly.net/about/">Subscribe Openly</a><span class="domain">subscribeopenly.net</span></th><td>Indie Web &amp; Discovery</td><td>It allows you to create an easier method for subscribers to subscribe to your blog.</td></tr>
+<tr data-category="qt-category-1"><th scope="row"><a href="https://clew.se/">Clew</a><span class="domain">clew.se</span></th><td>Indie Web &amp; Discovery<span class="subcategory">Search Engines</span></td><td></td></tr>
+<tr data-category="qt-category-1"><th scope="row"><a href="https://ooh.directory/">https://ooh.directory/</a><span class="domain">ooh.directory</span></th><td>Indie Web &amp; Discovery<span class="subcategory">Search Engines</span></td><td></td></tr>
+<tr data-category="qt-category-1"><th scope="row"><a href="https://search.marginalia.nu/">https://search.marginalia.nu/</a><span class="domain">search.marginalia.nu</span></th><td>Indie Web &amp; Discovery<span class="subcategory">Search Engines</span></td><td></td></tr>
+<tr data-category="qt-category-1"><th scope="row"><a href="https://searchmysite.net/">https://searchmysite.net/</a><span class="domain">searchmysite.net</span></th><td>Indie Web &amp; Discovery<span class="subcategory">Search Engines</span></td><td></td></tr>
+<tr data-category="qt-category-1"><th scope="row"><a href="https://wiby.me/">https://wiby.me/</a><span class="domain">wiby.me</span></th><td>Indie Web &amp; Discovery<span class="subcategory">Search Engines</span></td><td></td></tr>
+<tr data-category="qt-category-1"><th scope="row"><a href="https://www.mojeek.com/">https://www.mojeek.com/</a><span class="domain">www.mojeek.com</span></th><td>Indie Web &amp; Discovery<span class="subcategory">Search Engines</span></td><td></td></tr>
+<tr data-category="qt-category-2"><th scope="row"><a href="https://publicdomainreview.org/">The Public Domain Review</a><span class="domain">publicdomainreview.org</span></th><td>Rabbit Holes &amp; Time Capsules<span class="subcategory">Rabbit Holes</span></td><td>Essays and artifacts pulled from the public domain.</td></tr>
+<tr data-category="qt-category-2"><th scope="row"><a href="https://longform.org/">Longform</a><span class="domain">longform.org</span></th><td>Rabbit Holes &amp; Time Capsules<span class="subcategory">Rabbit Holes</span></td><td>A curated index of long reads from around the web.</td></tr>
+<tr data-category="qt-category-2"><th scope="row"><a href="https://jamiefreeman.news/">Jamie Freeman</a><span class="domain">jamiefreeman.news</span></th><td>Rabbit Holes &amp; Time Capsules<span class="subcategory">Rabbit Holes</span></td><td>Uncovering Hidden Truths · Conspiracy Research Archive</td></tr>
+<tr data-category="qt-category-2"><th scope="row"><a href="https://www.masswerk.at/keypunch/">The Virtual Keypunch</a><span class="domain">www.masswerk.at</span></th><td>Rabbit Holes &amp; Time Capsules<span class="subcategory">Rabbit Holes</span></td><td>Make Your Personal Punch Card</td></tr>
+<tr data-category="qt-category-2"><th scope="row"><a href="https://fourble.co.uk/podcasts">Fourble</a><span class="domain">fourble.co.uk</span></th><td>Rabbit Holes &amp; Time Capsules<span class="subcategory">Rabbit Holes</span></td><td>Given an ordered list of MP3 files hosted elsewhere on the web, Fourble serves them up as a podcast, with a frequency and start date of your choice.</td></tr>
+<tr data-category="qt-category-2"><th scope="row"><a href="https://pippinbarr.com/it-is-as-if-you-were-on-your-phone/info/">It is as if you were on your phone</a><span class="domain">pippinbarr.com</span></th><td>Rabbit Holes &amp; Time Capsules<span class="subcategory">Rabbit Holes</span></td><td></td></tr>
+<tr data-category="qt-category-2"><th scope="row"><a href="https://www.spacejam.com/1996/">Space Jam (1996)</a><span class="domain">www.spacejam.com</span></th><td>Rabbit Holes &amp; Time Capsules<span class="subcategory">Time Capsules</span></td><td>A perfectly frozen slice of mid-90s web design that somehow still exists. I come here to remind myself how weird and earnest the early web was.</td></tr>
+<tr data-category="qt-category-2"><th scope="row"><a href="https://www.berkshirehathaway.com/">Berkshire Hathaway</a><span class="domain">www.berkshirehathaway.com</span></th><td>Rabbit Holes &amp; Time Capsules<span class="subcategory">Time Capsules</span></td><td>Famously unchanged for decades. I revisit this as a reminder that usefulness doesn’t require polish or reinvention.</td></tr>
+<tr data-category="qt-category-2"><th scope="row"><a href="https://telnet.org/htm/places.htm">Places to Telnet</a><span class="domain">telnet.org</span></th><td>Rabbit Holes &amp; Time Capsules<span class="subcategory">Time Capsules</span></td><td>A list of fun destinations for telnet.</td></tr>
+<tr data-category="qt-category-2"><th scope="row"><a href="https://www.modus-operandi.co.uk/">Modus Operandi</a><span class="domain">www.modus-operandi.co.uk</span></th><td>Rabbit Holes &amp; Time Capsules<span class="subcategory">Time Capsules</span></td><td><em>The</em> unofficial espionage role playing game (RPG) website.</td></tr>
+<tr data-category="qt-category-3"><th scope="row"><a href="https://www.nueskes.com/ham">Nueskes</a><span class="domain">www.nueskes.com</span></th><td>Local (Wisconsin links)</td><td>Jake's Burger used to take all bacon related items off the menu when we ran out.</td></tr>
+<tr data-category="qt-category-3"><th scope="row"><a href="https://badgerhams.com/history-of-hot-ham-and-rolls">The History of Hot Ham &amp; Rolls</a><span class="domain">badgerhams.com</span></th><td>Local (Wisconsin links)</td><td>If you know, you know.</td></tr>
+<tr data-category="qt-category-3"><th scope="row"><a href="https://www.broadcastify.com/listen/ctid/3119">Waukesha County - Live Audio Feeds</a><span class="domain">www.broadcastify.com</span></th><td>Local (Wisconsin links)</td><td>Police/fire scanners for Waukesha County</td></tr>
+<tr data-category="qt-category-3"><th scope="row"><a href="https://sprecherbrewery.com/">Sprecher</a><span class="domain">sprecherbrewery.com</span></th><td>Local (Wisconsin links)</td><td>their Root Beer is about as Wisconsin as it gets.</td></tr>
+<tr data-category="qt-category-4"><th scope="row"><a href="https://tikipets.com/cat/">Tiki Cat</a><span class="domain">tikipets.com</span></th><td>Cats</td><td>Wet cat food with simple ingredients and a strong protein focus. I use this as a reference point when evaluating cat food quality.</td></tr>
+<tr data-category="qt-category-4"><th scope="row"><a href="https://yourcatbackpack.com/products/the-fat-cat-cat-backpack">Your Cat Backpack - The Fat Cat Backpack</a><span class="domain">yourcatbackpack.com</span></th><td>Cats</td><td>A structured cat backpack designed for larger cats. I keep this bookmarked for safe transport and outdoor adventures.</td></tr>
+<tr data-category="qt-category-5"><th scope="row"><a href="https://inbrowser.app/">InBrowser.App</a><span class="domain">inbrowser.app</span></th><td>Internet Toolbox</td><td>Convert files without uploading them, edit media, work with text and data, and run calculations.</td></tr>
+<tr data-category="qt-category-5"><th scope="row"><a href="https://jellykit.site/">Jellykit</a><span class="domain">jellykit.site</span></th><td>Internet Toolbox</td><td>540+ Free Online Tools, No Upload</td></tr>
+<tr data-category="qt-category-5"><th scope="row"><a href="https://millionforge.com/">Million Forge</a><span class="domain">millionforge.com</span></th><td>Internet Toolbox</td><td>194+ calculators, games &amp; utilities. All local. Nothing leaves your device.</td></tr>
+<tr data-category="qt-category-5"><th scope="row"><a href="https://webutility.io/">WebUtility.io</a><span class="domain">webutility.io</span></th><td>Internet Toolbox</td><td>The best free easy to use online tools</td></tr>
+<tr data-category="qt-category-5"><th scope="row"><a href="https://webutility.io/favicon-extractor">Favicon Extractor (WebUtility.io)</a><span class="domain">webutility.io</span></th><td>Internet Toolbox</td><td>Extract and download favicons from any website instantly. Get multiple sizes and download them individually or as a complete ZIP package.</td></tr>
+<tr data-category="qt-category-5"><th scope="row"><a href="https://niftytoolbox.app/">Nifty Toolbox</a><span class="domain">niftytoolbox.app</span></th><td>Internet Toolbox</td><td>Free instant tools</td></tr>
+<tr data-category="qt-category-5"><th scope="row"><a href="https://convertico.com/favicon-extractor/">Favicon Extractor (ConvertICO)</a><span class="domain">convertico.com</span></th><td>Internet Toolbox</td><td>extract Favicons</td></tr>
+<tr data-category="qt-category-6"><th scope="row"><a href="https://schema.org/">Schema.org</a><span class="domain">schema.org</span></th><td>Web Publishing<span class="subcategory">Web Standards</span></td><td>A mission to create, maintain, and promote schemas for structured data on the Internet</td></tr>
+<tr data-category="qt-category-6"><th scope="row"><a href="https://scribbles.page/buttons">88×31 Button Maker | Scribbles</a><span class="domain">scribbles.page</span></th><td>Web Publishing<span class="subcategory">Website or Web Design Tools</span></td><td>Make one of the little buttons people put at the bottom of their sites. Every pixel comes from a hand-drawn font and icon set, so you get a real 88×31 PNG or GIF, small enough to load in a blink.</td></tr>
+<tr data-category="qt-category-6"><th scope="row"><a href="https://scribbles.page/avatars">Avatar &amp; Logo Maker | Scribbles</a><span class="domain">scribbles.page</span></th><td>Web Publishing<span class="subcategory">Website or Web Design Tools</span></td><td>Make a crisp 512×512 PNG avatar or 80s retro logo for your blog, favicon, or RSS feed. Everything renders right in your browser.</td></tr>
+<tr data-category="qt-category-6"><th scope="row"><a href="https://designengineer.tools/">Design Engineer Tools</a><span class="domain">designengineer.tools</span></th><td>Web Publishing<span class="subcategory">Website or Web Design Tools</span></td><td>A list of useful tools for web-focused design engineers.</td></tr>
+<tr data-category="qt-category-6"><th scope="row"><a href="https://www.svgrepo.com/">SVG Repo</a><span class="domain">www.svgrepo.com</span></th><td>Web Publishing<span class="subcategory">Website or Web Design Tools</span></td><td>Free SVG Vectors and Icons</td></tr>
+<tr data-category="qt-category-6"><th scope="row"><a href="https://littlelink.io/">LittleLink</a><span class="domain">littlelink.io</span></th><td>Web Publishing<span class="subcategory">Website or Web Design Tools</span></td><td>an open source DIY Linktree alternative.</td></tr>
+<tr data-category="qt-category-6"><th scope="row"><a href="https://builder.littlelink.io/">LittleLink Button Builder</a><span class="domain">builder.littlelink.io</span></th><td>Web Publishing<span class="subcategory">Website or Web Design Tools</span></td><td>make custom buttons for LittleLink</td></tr>
+<tr data-category="qt-category-6"><th scope="row"><a href="https://www.colorfetch.com/">Color Fetch</a><span class="domain">www.colorfetch.com</span></th><td>Web Publishing<span class="subcategory">Website or Web Design Tools</span></td><td>Start from a website, an image, or a color — get a curated, role-labeled palette (primary, accent, neutral, background, text), then refine it and export straight into Tailwind, CSS, and design tokens.</td></tr>
+<tr data-category="qt-category-6"><th scope="row"><a href="https://convertico.com/">ConvertICO</a><span class="domain">convertico.com</span></th><td>Web Publishing<span class="subcategory">Website or Web Design Tools</span></td><td>PNG to ICO Converter</td></tr>
+<tr data-category="qt-category-6"><th scope="row"><a href="https://pico.sh/prose">pico.sh / prose</a><span class="domain">pico.sh</span></th><td>Web Publishing<span class="subcategory">Minimalist Blogging Platforms</span></td><td>A minimalist publishing tool that feels closer to writing than “running a site” — good for small, durable prose without infrastructure overhead.</td></tr>
+<tr data-category="qt-category-6"><th scope="row"><a href="https://manuelmoreale.com/blog-platforms">(ARTICLE) Blog Platforms - Manuel Moreale</a><span class="domain">manuelmoreale.com</span></th><td>Web Publishing<span class="subcategory">Minimalist Blogging Platforms</span></td><td>A comparative overview of mostly all minor and major blogging platforms out there on the web today by Manuel Moreale.</td></tr>
+<tr data-category="qt-category-6"><th scope="row"><strong><a href="https://bearblog.dev/">Bear Blog</a></strong><span class="domain">bearblog.dev</span></th><td>Web Publishing<span class="subcategory">Bear Blog</span></td><td>Blog platform of choice.</td></tr>
+<tr data-category="qt-category-6"><th scope="row"><strong><a href="https://docs.bearblog.dev/">Documentation</a></strong><span class="domain">docs.bearblog.dev</span></th><td>Web Publishing<span class="subcategory">Bear Blog</span></td><td></td></tr>
+<tr data-category="qt-category-6"><th scope="row"><a href="https://docs.bearblog.dev/roadmap">Roadmap</a><span class="domain">docs.bearblog.dev</span></th><td>Web Publishing<span class="subcategory">Bear Blog</span></td><td>A forecast of where Bear is heading.</td></tr>
+<tr data-category="qt-category-6"><th scope="row"><a href="https://docs.bearblog.dev/neat-bear-features/">Neat Bear Features</a><span class="domain">docs.bearblog.dev</span></th><td>Web Publishing<span class="subcategory">Bear Blog</span></td><td>A page detailing why Bear is my platform of choice.</td></tr>
+<tr data-category="qt-category-6"><th scope="row"><a href="https://github.com/HermanMartinus/bearblog/">GitHub at Bear Blog</a><span class="domain">github.com</span></th><td>Web Publishing<span class="subcategory">Bear Blog</span></td><td>The official repository for Bear on GitHub.</td></tr>
+<tr data-category="qt-category-6"><th scope="row"><a href="https://bear.css.observer/">BearBlog CSS Playground</a><span class="domain">bear.css.observer</span></th><td>Web Publishing<span class="subcategory">Bear Blog → Bear Themes &amp; Tweaks</span></td><td>test your new themes out here, as it is a bit more of a streamlined experience instead of testing on your live-site. You can tell it your BearBlog URL so you can see the changes over your own content. <em>A top-tier Bear Blog link.</em></td></tr>
+<tr data-category="qt-category-6"><th scope="row"><a href="https://letterbird.co/">Letterbird</a><span class="domain">letterbird.co</span></th><td>Web Publishing<span class="subcategory">Bear Blog → Bear Themes &amp; Tweaks</span></td><td>A quiet, email-first publishing tool. I see this as writing meant to land gently in someone’s inbox, not compete for attention in a feed.</td></tr>
+<tr data-category="qt-category-6"><th scope="row"><a href="https://listography.com/folkmoss/writ./bearblog_tools">listography: writ.</a><span class="domain">listography.com</span></th><td>Web Publishing<span class="subcategory">Bear Blog → Bear Themes &amp; Tweaks</span></td><td>a farily extensive list of BearBlog tools</td></tr>
+<tr data-category="qt-category-6"><th scope="row"><a href="https://sylvia.bearblog.dev/blog/?q=bearblog">Sylvia's Bear Blog insights</a><span class="domain">sylvia.bearblog.dev</span></th><td>Web Publishing<span class="subcategory">Bear Blog → Bear Themes &amp; Tweaks</span></td><td>loads of Bear Blog gems and nuggets of information worth taking in.</td></tr>
+<tr data-category="qt-category-6"><th scope="row"><a href="https://sylvia.bearblog.dev/bearblog-resources/">Sylvia's Bearblog resources</a><span class="domain">sylvia.bearblog.dev</span></th><td>Web Publishing<span class="subcategory">Bear Blog → Bear Themes &amp; Tweaks</span></td><td>Bear Blog resources curated by Sylvia, which works well in tandem with the previous link.</td></tr>
+<tr data-category="qt-category-6"><th scope="row"><a href="https://blog.parallax.fyi/small-tip-replacing-the-upvote-text-on-bearblog/">Hiding Upvote Counters on Bearblog</a><span class="domain">blog.parallax.fyi</span></th><td>Web Publishing<span class="subcategory">Bear Blog → Bear Themes &amp; Tweaks</span></td><td>Avoid metric chasing. Just blog!</td></tr>
+<tr data-category="qt-category-6"><th scope="row"><a href="https://robertbirming.com/bearming/">Bearming Theme</a><span class="domain">robertbirming.com</span></th><td>Web Publishing<span class="subcategory">Bear Blog → Bear Themes &amp; Tweaks</span></td><td>The theme I gravitate toward when I want my site to feel finished without feeling styled.</td></tr>
+<tr data-category="qt-category-6"><th scope="row"><a href="https://github.com/lonekorean/wordpress-export-to-markdown">wordpress-export-to-markdown</a><span class="domain">github.com</span></th><td>Web Publishing<span class="subcategory">WordPress-to-Bear Migration</span></td><td>Converts a WordPress export XML file into Markdown files. It is what I used to convert 15+ years of WordPress posts to usable Markdown files for putting back up on Bear Blog.</td></tr>
+<tr data-category="qt-category-6"><th scope="row"><a href="https://pypi.org/project/beautifulsoup4/">Beautiful Soup</a><span class="domain">pypi.org</span></th><td>Web Publishing<span class="subcategory">WordPress-to-Bear Migration</span></td><td>a library that makes it easy to scrape information from web pages.</td></tr>
+<tr data-category="qt-category-6"><th scope="row"><a href="https://pypi.org/project/markdownify/">markdownifty</a><span class="domain">pypi.org</span></th><td>Web Publishing<span class="subcategory">WordPress-to-Bear Migration</span></td><td>Converts HTML to Markdown.</td></tr>
+<tr data-category="qt-category-6"><th scope="row"><a href="https://mgx.bearblog.dev/wp2bear-wordpress-plugin/">wp2bear</a><span class="domain">mgx.bearblog.dev</span></th><td>Web Publishing<span class="subcategory">WordPress-to-Bear Migration</span></td><td>A plugin for WordPress. The link for it's download is broken, but I leave this link here in case it returns someday. It seemed like the best option but wasn't available at the time.</td></tr>
+<tr data-category="qt-category-6"><th scope="row"><a href="https://localwp.com/">Local</a><span class="domain">localwp.com</span></th><td>Web Publishing<span class="subcategory">WordPress-to-Bear Migration</span></td><td>Despite having used WordPress for over twenty years, I had no idea this existed as a way to install it easily locally without all the legwork required for a normal server-side manual installation. As the site says: &quot;An effortless way to develop WordPress sites locally&quot; which is true because I installed this to basically rework an old WordPress export/backup.</td></tr>
+<tr data-category="qt-category-6"><th scope="row"><a href="https://www.wp-export.com/">WP Export</a><span class="domain">www.wp-export.com</span></th><td>Web Publishing<span class="subcategory">WordPress-to-Bear Migration</span></td><td>Converts WordPress Posts to JSON and CSV files. Their <a href="https://github.com/raykeating/wp-export">GitHub</a>.</td></tr>
+<tr data-category="qt-category-7"><th scope="row"><a href="https://lucide.dev/">Lucide</a><span class="domain">lucide.dev</span></th><td>Icons &amp; Design</td><td>A crisp, open-source icon library forked from Feather Icons. I reach for this when I want clean, customizable SVG icons without the bloat.</td></tr>
+<tr data-category="qt-category-7"><th scope="row">🌟 <a href="https://www.logo.dev/search">Logo.dev</a><span class="domain">www.logo.dev</span></th><td>Icons &amp; Design</td><td>Every company logo, one simple API.</td></tr>
+<tr data-category="qt-category-7"><th scope="row"><a href="https://icon-sets.iconify.design/">Iconify</a><span class="domain">icon-sets.iconify.design</span></th><td>Icons &amp; Design</td><td>Another vast home of thousands of open source icons.</td></tr>
+<tr data-category="qt-category-7"><th scope="row"><a href="https://vercel.com/font?type=mono">Geist Font</a><span class="domain">vercel.com</span></th><td>Icons &amp; Design</td><td>Geist embodies our <strong>design principles</strong> of simplicity, minimalism, and speed, drawing inspiration from the renowned <strong>Swiss design movement</strong>.</td></tr>
+<tr data-category="qt-category-7"><th scope="row"><a href="https://modernfontstacks.com/">Modern Font Stacks</a><span class="domain">modernfontstacks.com</span></th><td>Icons &amp; Design</td><td></td></tr>
+<tr data-category="qt-category-8"><th scope="row"><a href="https://alternativeto.net">AlternativeTo</a><span class="domain">alternativeto.net</span></th><td>Software &amp; Utilities</td><td>This is a great website to find alternatives to apps that are pissing you off. This is also a good website to lookup apps you love, to see what the competition is up to.</td></tr>
+<tr data-category="qt-category-8"><th scope="row">🌟 <a href="https://zed.dev">Zed</a><span class="domain">zed.dev</span></th><td>Software &amp; Utilities</td><td><em>&quot;Love your editor again&quot;</em> These guys are quickly becoming the 'standard' that VS Code once held.</td></tr>
+<tr data-category="qt-category-8"><th scope="row"><a href="https://feedo.ricardodantas.me/">Feedo</a><span class="domain">feedo.ricardodantas.me</span></th><td>Software &amp; Utilities</td><td>is a terminal RSS Reader</td></tr>
+<tr data-category="qt-category-8"><th scope="row"><a href="https://linuxcapable.com/how-to-install-github-desktop-on-ubuntu-linux/">How to Install GitHub Desktop on Ubuntu</a><span class="domain">linuxcapable.com</span></th><td>Software &amp; Utilities</td><td>Cos you know, you might need to do this.</td></tr>
+<tr data-category="qt-category-8"><th scope="row"><a href="https://delphi.tools/">delphitools</a><span class="domain">delphi.tools</span></th><td>Software &amp; Utilities</td><td>A collection of small, low stakes and low effort tools.</td></tr>
+<tr data-category="qt-category-8"><th scope="row"><a href="https://obsidian.md/">Obsidian</a><span class="domain">obsidian.md</span></th><td>Software &amp; Utilities</td><td>My nexus. My home. My favorite app in the entire world.</td></tr>
+<tr data-category="qt-category-8"><th scope="row"><a href="https://www.firefox.com">Firefox</a><span class="domain">www.firefox.com</span></th><td>Software &amp; Utilities</td><td>Once upon a time, this was the browser everyone was using.</td></tr>
+<tr data-category="qt-category-8"><th scope="row"><a href="https://www.warp.dev/">Warp</a><span class="domain">www.warp.dev</span></th><td>Software &amp; Utilities</td><td>The Agentic Development Environment</td></tr>
+<tr data-category="qt-category-8"><th scope="row"><a href="https://tldr.sh/">tldr pages</a><span class="domain">tldr.sh</span></th><td>Software &amp; Utilities</td><td>Simplified and community-driven man pages.</td></tr>
+<tr data-category="qt-category-8"><th scope="row"><a href="https://github.com/shiftkey/desktop">shiftkey/desktop</a><span class="domain">github.com</span></th><td>Software &amp; Utilities</td><td>Fork of GitHub Desktop to support various Linux distributions</td></tr>
+<tr data-category="qt-category-8"><th scope="row"><a href="https://www.linuxlinks.com/">LinuxLinks</a><span class="domain">www.linuxlinks.com</span></th><td>Software &amp; Utilities</td><td>Best Free Linux Software &amp; Open Source Reviews</td></tr>
+<tr data-category="qt-category-8"><th scope="row"><a href="https://code.visualstudio.com">Visual Studio Code</a><span class="domain">code.visualstudio.com</span></th><td>Software &amp; Utilities<span class="subcategory">IDEs</span></td><td></td></tr>
+<tr data-category="qt-category-8"><th scope="row"><a href="https://windsurf.com">Windsurf</a><span class="domain">windsurf.com</span></th><td>Software &amp; Utilities<span class="subcategory">IDEs</span></td><td>intuitive AI coding experience, built to keep you—and your team—in flow.</td></tr>
+<tr data-category="qt-category-8"><th scope="row"><a href="https://vscodium.com/">VSCodium</a><span class="domain">vscodium.com</span></th><td>Software &amp; Utilities<span class="subcategory">IDEs</span></td><td>Open source binaries of VS Code</td></tr>
+<tr data-category="qt-category-8"><th scope="row"><a href="https://catbox.moe/">Catbox</a><span class="domain">catbox.moe</span></th><td>Software &amp; Utilities<span class="subcategory">File &amp; Image Hosting</span></td><td>A dead-simple file and image hosting service. I use this primarily for hosting <code>Webp</code> files that I link to on old WordPress posts that I am slowly importing into BearBlog. They have otherwise been a resource for years.</td></tr>
+<tr data-category="qt-category-8"><th scope="row"><a href="https://knockoff.co/">Knockoff</a><span class="domain">knockoff.co</span></th><td>Software &amp; Utilities<span class="subcategory">Browser Extensions</span></td><td>a browser extension that filters the junk brands with names like SZHLUX and HORUSDY out of your Amazon search results. What’s left is brands with a reputation to lose.</td></tr>
+<tr data-category="qt-category-9"><th scope="row"><a href="https://passkeys.directory/">Passkeys Directory</a><span class="domain">passkeys.directory</span></th><td>Internet &amp; Privacy<span class="subcategory">Accounts, Trackers &amp; Email Privacy</span></td><td>A live index of which services actually support passkeys.</td></tr>
+<tr data-category="qt-category-9"><th scope="row"><a href="https://haveibeenpwned.com/">Have I Been Pwned</a><span class="domain">haveibeenpwned.com</span></th><td>Internet &amp; Privacy<span class="subcategory">Accounts, Trackers &amp; Email Privacy</span></td><td>Checks if your email appears in known data breaches.</td></tr>
+<tr data-category="qt-category-9"><th scope="row"><a href="https://www.ghostery.com/">Ghostery</a><span class="domain">www.ghostery.com</span></th><td>Internet &amp; Privacy<span class="subcategory">Accounts, Trackers &amp; Email Privacy</span></td><td>Reveals and blocks trackers embedded across websites.</td></tr>
+<tr data-category="qt-category-9"><th scope="row"><a href="https://browserleaks.com/">BrowserLeaks</a><span class="domain">browserleaks.com</span></th><td>Internet &amp; Privacy<span class="subcategory">Accounts, Trackers &amp; Email Privacy</span></td><td>Shows what information your browser exposes to websites.</td></tr>
+<tr data-category="qt-category-9"><th scope="row"><a href="https://temp-mail.space/">TempMail</a><span class="domain">temp-mail.space</span></th><td>Internet &amp; Privacy<span class="subcategory">Accounts, Trackers &amp; Email Privacy</span></td><td>Disposable email addresses for temporary signups.</td></tr>
+<tr data-category="qt-category-9"><th scope="row"><a href="https://simplelogin.io/">SimpleLogin</a><span class="domain">simplelogin.io</span></th><td>Internet &amp; Privacy<span class="subcategory">Accounts, Trackers &amp; Email Privacy</span></td><td>Open-source email aliasing service for privacy.</td></tr>
+<tr data-category="qt-category-9"><th scope="row"><a href="https://one.one.one.one/">1.1.1.1</a><span class="domain">one.one.one.one</span></th><td>Internet &amp; Privacy<span class="subcategory">Domains &amp; Email Troubleshooting</span></td><td>The free app that makes your Internet faster.</td></tr>
+<tr data-category="qt-category-9"><th scope="row"><a href="https://mxtoolbox.com/">MxToolbox</a><span class="domain">mxtoolbox.com</span></th><td>Internet &amp; Privacy<span class="subcategory">Domains &amp; Email Troubleshooting</span></td><td>The &quot;Swiss Army Knife&quot; for email and domain health. I use this to make sure my mail server hasn't ended up on a blacklist.</td></tr>
+<tr data-category="qt-category-9"><th scope="row"><a href="https://www.whatsmydns.net/">WhatsMyDNS</a><span class="domain">www.whatsmydns.net</span></th><td>Internet &amp; Privacy<span class="subcategory">Domains &amp; Email Troubleshooting</span></td><td>Global DNS propagation. This is my go-to for that &quot;did the site update yet?&quot; anxiety.</td></tr>
+<tr data-category="qt-category-9"><th scope="row"><a href="https://www.shodan.io/">Shodan</a><span class="domain">www.shodan.io</span></th><td>Internet &amp; Privacy<span class="subcategory">Internet Lookups</span></td><td>Search engine for internet-connected devices.</td></tr>
+<tr data-category="qt-category-9"><th scope="row"><a href="https://censys.com/internet-map">The Censys Internet Map</a><span class="domain">censys.com</span></th><td>Internet &amp; Privacy<span class="subcategory">Internet Lookups</span></td><td>The most accurate, comprehensive, and real-time map of Internet infrastructure</td></tr>
+<tr data-category="qt-category-9"><th scope="row"><a href="https://publicwww.com/">PublicWWW</a><span class="domain">publicwww.com</span></th><td>Internet &amp; Privacy<span class="subcategory">Website Research</span></td><td>Search for any alphanumeric snippet, signature, or keyword within the HTML, JavaScript, and CSS code of web pages.</td></tr>
+<tr data-category="qt-category-9"><th scope="row"><a href="https://www.spyfu.com/">SpyFu</a><span class="domain">www.spyfu.com</span></th><td>Internet &amp; Privacy<span class="subcategory">Website Research</span></td><td>Shows what keywords competitors buy in search ads.</td></tr>
+<tr data-category="qt-category-9"><th scope="row"><a href="https://github.com/s0md3v/Photon">Photon</a><span class="domain">github.com</span></th><td>Internet &amp; Privacy<span class="subcategory">Website Research</span></td><td>Crawls a website to reveal hidden links and endpoints.</td></tr>
+<tr data-category="qt-category-10"><th scope="row"><a href="https://littlesis.org/">LittleSis</a><span class="domain">littlesis.org</span></th><td>Research &amp; Archives<span class="subcategory">Public Records &amp; Research</span></td><td>Maps relationships between politicians, corporations, and elite networks.</td></tr>
+<tr data-category="qt-category-10"><th scope="row"><a href="https://opencorporates.com/">OpenCorporates</a><span class="domain">opencorporates.com</span></th><td>Research &amp; Archives<span class="subcategory">Public Records &amp; Research</span></td><td>The largest open database of companies worldwide.</td></tr>
+<tr data-category="qt-category-10"><th scope="row"><a href="https://offshoreleaks.icij.org/">ICIJ Offshore Leaks</a><span class="domain">offshoreleaks.icij.org</span></th><td>Research &amp; Archives<span class="subcategory">Public Records &amp; Research</span></td><td>Database exposing offshore financial networks revealed by the Panama Papers and related investigations.</td></tr>
+<tr data-category="qt-category-10"><th scope="row"><a href="https://joshkale.github.io/jobs/">AI Exposure of the US Job Market</a><span class="domain">joshkale.github.io</span></th><td>Research &amp; Archives<span class="subcategory">Public Records &amp; Research</span></td><td></td></tr>
+<tr data-category="qt-category-10"><th scope="row"><a href="https://www.metaculus.com/">Metaculus</a><span class="domain">www.metaculus.com</span></th><td>Research &amp; Archives<span class="subcategory">Public Records &amp; Research</span></td><td>Crowd-forecasting platform predicting global events.</td></tr>
+<tr data-category="qt-category-10"><th scope="row"><a href="https://archive.ph/">Archive.ph</a><span class="domain">archive.ph</span></th><td>Research &amp; Archives<span class="subcategory">Web Archives</span></td><td>Creates a permanent snapshot of a webpage even if the original disappears.</td></tr>
+<tr data-category="qt-category-10"><th scope="row"><a href="https://perma.cc/">Perma.cc</a><span class="domain">perma.cc</span></th><td>Research &amp; Archives<span class="subcategory">Web Archives</span></td><td>Permanent citation links used widely in journalism and academia.</td></tr>
+<tr data-category="qt-category-10"><th scope="row"><a href="https://web.archive.org/">Internet Archive / Wayback Machine</a><span class="domain">web.archive.org</span></th><td>Research &amp; Archives<span class="subcategory">Web Archives</span></td><td>The closest thing the web has to memory.</td></tr>
+<tr data-category="qt-category-10"><th scope="row"><a href="https://archive.is">Webpage archive</a><span class="domain">archive.is</span></th><td>Research &amp; Archives<span class="subcategory">Web Archives</span></td><td>It takes a 'snapshot' of a webpage that will always be online even if the original page disappears.</td></tr>
+<tr data-category="qt-category-10"><th scope="row"><a href="https://cachedview.com/">CachedView</a><span class="domain">cachedview.com</span></th><td>Research &amp; Archives<span class="subcategory">Web Archives</span></td><td>A quick way to see cached versions of pages across multiple services.</td></tr>
+<tr data-category="qt-category-11"><th scope="row"><a href="https://chatgpt.com/">ChatGPT</a><span class="domain">chatgpt.com</span></th><td>AI</td><td></td></tr>
+<tr data-category="qt-category-11"><th scope="row"><a href="https://claude.ai/">Claude</a><span class="domain">claude.ai</span></th><td>AI</td><td></td></tr>
+<tr data-category="qt-category-11"><th scope="row"><a href="https://grok.com/">Grok</a><span class="domain">grok.com</span></th><td>AI</td><td></td></tr>
+<tr data-category="qt-category-11"><th scope="row"><a href="https://gemini.google.com/app">Gemini</a><span class="domain">gemini.google.com</span></th><td>AI</td><td></td></tr>
+<tr data-category="qt-category-11"><th scope="row"><a href="https://openclaw.ai/">OpenClaw</a><span class="domain">openclaw.ai</span></th><td>AI</td><td></td></tr>
+<tr data-category="qt-category-11"><th scope="row"><a href="https://app.napkin.one/">Napkin</a><span class="domain">app.napkin.one</span></th><td>AI</td><td></td></tr>
+<tr data-category="qt-category-11"><th scope="row"><a href="https://deepwiki.com/">DeepWiki</a><span class="domain">deepwiki.com</span></th><td>AI<span class="subcategory">AI Tools</span></td><td>AI documentation you can talk to, for every repository.</td></tr>
+<tr data-category="qt-category-11"><th scope="row"><a href="https://prompts.chat/">prompts.chat</a><span class="domain">prompts.chat</span></th><td>AI<span class="subcategory">AI Tools</span></td><td>Prompts are the foundation of all generative AI. Share, discover, and collect them from the community. Free and open source — self-host with complete privacy.</td></tr>
+<tr data-category="qt-category-11"><th scope="row"><a href="https://notebooklm.google/">Google NotebookLM</a><span class="domain">notebooklm.google</span></th><td>AI<span class="subcategory">AI Tools</span></td><td>AI Research Tool &amp; Thinking Partner</td></tr>
+<tr data-category="qt-category-11"><th scope="row"><a href="https://www.reddit.com/answers/">Reddit Answers</a><span class="domain">www.reddit.com</span></th><td>AI<span class="subcategory">AI Tools</span></td><td></td></tr>
+<tr data-category="qt-category-11"><th scope="row"><a href="https://readwise.io/chat">Readwise</a><span class="domain">readwise.io</span></th><td>AI<span class="subcategory">AI Tools</span></td><td>Chat with your Highlights</td></tr>
+<tr data-category="qt-category-11"><th scope="row"><a href="https://huggingface.co/xai-org/grok-2">xai-org/grok-2 · Hugging Face</a><span class="domain">huggingface.co</span></th><td>AI<span class="subcategory">AI Tools</span></td><td></td></tr>
+<tr data-category="qt-category-11"><th scope="row"><a href="https://github.com/liorwn/claudetop">liorwn/claudetop: htop for your Claude Code sessions</a><span class="domain">github.com</span></th><td>AI<span class="subcategory">AI Tools</span></td><td>real-time cost, cache efficiency, model comparison, and smart alerts</td></tr>
+<tr data-category="qt-category-11"><th scope="row"><a href="https://github.com/safishamsi/graphify">safishamsi/graphify</a><span class="domain">github.com</span></th><td>AI<span class="subcategory">AI Tools</span></td><td>AI coding assistant skill (Claude Code, Codex, OpenCode, OpenClaw). Turn any folder of code, docs, papers, or images into a queryable knowledge graph</td></tr>
+<tr data-category="qt-category-11"><th scope="row"><a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f">llm-wiki</a><span class="domain">gist.github.com</span></th><td>AI<span class="subcategory">AI Tools</span></td><td>A pattern for building personal knowledge bases using LLMs.</td></tr>
+<tr data-category="qt-category-11"><th scope="row"><a href="https://lexica.art">Lexica</a><span class="domain">lexica.art</span></th><td>AI<span class="subcategory">AI Tools</span></td><td>images</td></tr>
+<tr data-category="qt-category-11"><th scope="row"><a href="https://suno.com">Suno</a><span class="domain">suno.com</span></th><td>AI<span class="subcategory">AI Tools</span></td><td>AI Music Generator</td></tr>
+<tr data-category="qt-category-12"><th scope="row"><a href="https://headwayapp.co/smugmug-release-notes/">SmugMug Release Notes</a><span class="domain">headwayapp.co</span></th><td>RSS Feeds for Very Specific Things</td><td>They host my photos.</td></tr>
+<tr data-category="qt-category-12"><th scope="row"><a href="https://openai.com/news/">OpenAI News</a><span class="domain">openai.com</span></th><td>RSS Feeds for Very Specific Things</td><td>Official announcements and releases.</td></tr>
+<tr data-category="qt-category-12"><th scope="row"><a href="https://blog.pocketcasts.com/">Pocket Casts Blog</a><span class="domain">blog.pocketcasts.com</span></th><td>RSS Feeds for Very Specific Things</td><td>Product updates and platform direction. I have a lifetime subscription with them so I like to stay informed.</td></tr>
+<tr data-category="qt-category-12"><th scope="row"><a href="https://telegram.org/blog">Telegram Blog</a><span class="domain">telegram.org</span></th><td>RSS Feeds for Very Specific Things</td><td>Platform announcements and feature updates. There is <strong>always</strong> something exciting in each update. The way other platforms copy and redux their features, sometimes years later, is almost laughable.</td></tr>
+<tr data-category="qt-category-12"><th scope="row"><a href="https://ludeon.com/blog/">Ludeon Studios Blog</a><span class="domain">ludeon.com</span></th><td>RSS Feeds for Very Specific Things</td><td>Updates from the creators of RimWorld.</td></tr>
+<tr data-category="qt-category-13"><th scope="row"><a href="https://cooking.nytimes.com/">NYT Cooking</a><span class="domain">cooking.nytimes.com</span></th><td>Food-related</td><td>The way these guys display their recipes is loosely considered the &quot;gold standard&quot; today</td></tr>
+<tr data-category="qt-category-13"><th scope="row"><a href="https://www.seriouseats.com/">Serious Eats</a><span class="domain">www.seriouseats.com</span></th><td>Food-related</td><td>The way these guys display their recipes is loosely considered the &quot;gold standard&quot; today</td></tr>
+<tr data-category="qt-category-13"><th scope="row"><a href="https://schema.org/Recipe">Recipe » Schema.org</a><span class="domain">schema.org</span></th><td>Food-related</td><td>the official schema for displaying recipes online. <strong>Spoiler: It's a lot to take in.</strong></td></tr>
+<tr data-category="qt-category-14"><th scope="row"><a href="https://bandcamp.com/discover">Bandcamp Discover</a><span class="domain">bandcamp.com</span></th><td>Music-related</td><td>Discover music and merch on Bandcamp</td></tr>
+<tr data-category="qt-category-14"><th scope="row"><a href="https://bandcamp.com/">Bandcamp</a><span class="domain">bandcamp.com</span></th><td>Music-related</td><td>Where actual artists get your actual money.</td></tr>
+<tr data-category="qt-category-14"><th scope="row"><a href="https://isitbandcampfriday.com/">Is it Bandcamp Friday?</a><span class="domain">isitbandcampfriday.com</span></th><td>Music-related</td><td>Pretty straightforward. This site tells you if it's Bandcamp Friday or not.</td></tr>
+<tr data-category="qt-category-14"><th scope="row"><a href="https://musicbrainz.org/">MusicBrainz</a><span class="domain">musicbrainz.org</span></th><td>Music-related</td><td>the open music encyclopedia</td></tr>
+<tr data-category="qt-category-14"><th scope="row"><a href="https://www.tunemymusic.com/">Tune My Music</a><span class="domain">www.tunemymusic.com</span></th><td>Music-related</td><td>Transfer music (playlists) between services</td></tr>
+<tr data-category="qt-category-14"><th scope="row"><a href="https://freeyourmusic.com/">FreeYourMusic.com</a><span class="domain">freeyourmusic.com</span></th><td>Music-related</td><td>Playlists, liked songs, albums and artists move to Spotify, Apple Music and 14 more services.</td></tr>
+        </tbody>
+      </table>
+      <p id="qt-empty" hidden>No resources match. Try another search or clear the filters.</p>
+    </section>
+  </div>
+  <footer class="directory-credit">
+    <p>This project was deeply inspired by the magic <a href="https://slashdiv.nekoweb.org/index.html">slashdiv</a> created with their <a href="https://slashdiv.nekoweb.org/links/">(mostly) Useful Links Directory</a>.</p>
+  </footer>
+</main>
+
+<script>
+(() => {
+  const directory = document.getElementById('qt-directory');
+  const query = directory.querySelector('#qt-query');
+  const filters = Array.from(directory.querySelectorAll('.filter input'));
+  const rows = Array.from(directory.querySelectorAll('.results [data-category]'), row => ({
+    row,
+    category: row.dataset.category,
+    searchText: Array.from(row.children, field => field.textContent.toLowerCase()).join(' ')
+  }));
+  const status = directory.querySelector('#qt-status');
+  const empty = directory.querySelector('#qt-empty');
+
+  function update() {
+    const words = query.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const selected = new Set(filters.filter(filter => filter.checked).map(filter => filter.value));
+    let visible = 0;
+    for (const {row, category, searchText} of rows) {
+      row.hidden = !words.every(word => searchText.includes(word));
+      if (!row.hidden && (!selected.size || selected.has(category))) visible++;
+    }
+    status.textContent = `${visible} of ${rows.length} resources`;
+    empty.hidden = visible !== 0;
+  }
+
+  query.addEventListener('input', update);
+  for (const filter of filters) filter.addEventListener('change', update);
+  directory.querySelector('#qt-clear').addEventListener('click', () => {
+    query.value = '';
+    for (const filter of filters) filter.checked = false;
+    update();
+    query.focus();
+  });
+  directory.querySelector('.search').hidden = false;
+  status.hidden = false;
+  update();
+})();
+</script>
+</body>
+</html>
